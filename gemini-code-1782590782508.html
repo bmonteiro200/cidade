@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal do Cidadão - Fórum de Ouvidoria e Debate</title>
+    <style>
+        /* Estilos Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            color: #93c5fd;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Seções de Conteúdo */
+        section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            color: #1e3a8a;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Tópicos do Fórum */
+        .post-card {
+            border-left: 4px solid #3b82f6;
+            padding: 1rem;
+            background: #f8fafc;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+            transition: transform 0.2s;
+        }
+
+        .post-card:hover {
+            transform: translateX(5px);
+        }
+
+        .post-card.reclamacao {
+            border-left-color: #ef4444;
+        }
+
+        .post-card.duvida {
+            border-left-color: #f59e0b;
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .badge.pref { background-color: #dcfce7; color: #15803d; }
+        .badge.cidadao { background-color: #e0f2fe; color: #0369a1; }
+
+        .post-title {
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .resposta-prefeitura {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            background-color: #f0fdf4;
+            border-radius: 6px;
+            border: 1px solid #bbf7d0;
+        }
+
+        /* Formulário */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        button {
+            background-color: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #1e293b;
+            color: #94a3b8;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <h1>Fórum Conecta Cidadão</h1>
+                <p>Transparência, Dúvidas e Reclamações — Prefeitura Municipal</p>
+            </div>
+            <nav>
+                <a href="#">Início</a>
+                <a href="#">Regras</a>
+                <a href="#">Prestação de Contas</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <main>
+            <section>
+                <h2>Discussões Recentes</h2>
+
+                <div class="post-card reclamacao">
+                    <div class="post-header">
+                        <span>Por: <strong>João Silva</strong> <span class="badge cidadao">Cidadão</span></span>
+                        <span>Categoria: <strong>Infraestrutura</strong> • Há 2 horas</span>
+                    </div>
+                    <h3 class="post-title">Buracos na Avenida Central estão causando acidentes</h3>
+                    <p>Gostaria de registrar minha indignação com o estado do asfalto na Avenida Central, próximo ao número 450. Os carros estão desviando pela contramão para não estragar os pneus.</p>
+                    
+                    <div class="resposta-prefeitura">
+                        <div class="post-header" style="margin-bottom: 0.3rem;">
+                            <span><span class="badge pref">Resposta Oficial</span> <strong>Secretaria de Obras</strong></span>
+                            <span>Há 30 minutos</span>
+                        </div>
+                        <p><em>"Informamos que a Avenida Central está incluída no cronograma do programa 'Asfalto Novo'. A equipe técnica fará uma operação emergencial de tapa-buracos no local até a próxima quinta-feira."</em></p>
+                    </div>
+                </div>
+
+                <div class="post-card duvida">
+                    <div class="post-header">
+                        <span>Por: <strong>Maria Oliveira</strong> <span class="badge cidadao">Cidadão</span></span>
+                        <span>Categoria: <strong>Saúde</strong> • Há 1 dia</span>
+                    </div>
+                    <h3 class="post-title">Como faço para inscrever meu filho no programa de vacinação infantil?</h3>
+                    <p>Gostaria de saber quais documentos são necessários para atualizar a carteirinha de vacinação no Posto de Saúde Central e quais os horários de atendimento.</p>
+                    <p style="color: #64748b; font-size: 0.9rem; margin-top: 0.5rem;">⏱ <em>Aguardando resposta da Secretaria de Saúde...</em></p>
+                </div>
+
+                <div class="post-card" style="border-left-color: #10b981;">
+                    <div class="post-header">
+                        <span>De: <strong>Gabinete do Prefeito</strong> <span class="badge pref">Prefeitura</span></span>
+                        <span>Categoria: <strong>Educação</strong> • Há 2 dias</span>
+                    </div>
+                    <h3 class="post-title">📢 Audiência Pública: Orçamento da Educação para o próximo ano</h3>
+                    <p>Convidamos todos os munícipes a participarem da transmissão ao vivo que realizaremos nesta sexta-feira, às 19h, para discutir as melhorias e distribuição de verbas para as escolas municipais. Deixem suas sugestões nos comentários!</p>
+                </div>
+
+            </section>
+        </main>
+
+        <aside>
+            <section>
+                <h2>Nova Manifestação</h2>
+                <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Use este espaço para enviar sua dúvida ou insatisfação de forma construtiva.</p>
+                
+                <form action="#" method="POST" onsubmit="alert('Obrigado! Sua manifestação foi enviada e passará por moderação antes de ser publicada.'); return false;">
+                    
+                    <div class="form-group">
+                        <label for="nome">Seu Nome / Apelido</label>
+                        <input type="text" id="nome" placeholder="Ex: Cidadão Atento" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipo">Tipo de Mensagem</label>
+                        <select id="tipo" required>
+                            <option value="">Selecione...</option>
+                            <option value="reclamacao">🔴 Reclamação / Insatisfação</option>
+                            <option value="duvida">🟡 Dúvida</option>
+                            <option value="sugestao">🟢 Sugestão / Elogio</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoria">Secretaria / Setor</label>
+                        <select id="categoria" required>
+                            <option value="">Selecione...</option>
+                            <option value="saude">Saúde</option>
+                            <option value="educacao">Educação</option>
+                            <option value="obras">Infraestrutura e Obras</option>
+                            <option value="seguranca">Segurança e Trânsito</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="titulo">Título do Tópico</label>
+                        <input type="text" id="titulo" placeholder="Resuma o assunto principal" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensagem">Mensagem / Detalhes</label>
+                        <textarea id="mensagem" placeholder="Descreva sua dúvida ou insatisfação com detalhes (indique ruas, datas, etc., se necessário)" required></textarea>
+                    </div>
+
+                    <button type="submit">Publicar no Fórum</button>
+                </form>
+            </section>
+        </aside>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Portal de Transparência Colaborativa. Desenvolvido para a aproximação entre Governo Municipal e Cidadão.</p>
+        <p style="font-size: 0.75rem; margin-top: 0.5rem;">Este é um espaço democrático. Manifestações com termos ofensivos ou discurso de ódio serão removidas pela moderação.</p>
+    </footer>
+
+</body>
+</html>
